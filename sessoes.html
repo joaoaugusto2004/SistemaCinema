@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sessões Disponíveis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Cinema</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrofilmes.html">Filmes</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrosalas.html">Salas</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrosessoes.html">Sessões</a></li>
+                <li class="nav-item"><a class="nav-link" href="vendaingressos.html">Ingressos</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<h1>Sessões Disponíveis</h1>
+<div id="lista-sessoes"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function listarSessoes() {
+    const container = document.getElementById('lista-sessoes');
+    container.innerHTML = '';
+
+    const sessoes = JSON.parse(localStorage.getItem('sessoes')) || [];
+    const filmes = JSON.parse(localStorage.getItem('filmes')) || [];
+    const salas = JSON.parse(localStorage.getItem('salas')) || [];
+    const ingressos = JSON.parse(localStorage.getItem('ingressos')) || [];
+
+    if(sessoes.length === 0){
+        container.innerHTML = '<p>Nenhuma sessão cadastrada.</p>';
+        return;
+    }
+
+    sessoes.forEach(s => {
+        const filme = filmes.find(f => String(f.id) === String(s.filmeId));
+        const sala = salas.find(sa => String(sa.id) === String(s.salaId));
+
+        const div = document.createElement('div');
+        div.className = 'card mb-3 p-3';
+        div.innerHTML = `
+            <p><strong>${filme ? filme.titulo : 'Filme não encontrado'}</strong> - ${sala ? sala.nome : 'Sala não encontrada'} - ${s.dataHora} - R$ ${s.preco}</p>
+            <a href="vendaingressos.html?sessao=${s.id}" class="btn btn-success btn-sm mb-2">Comprar Ingresso</a>
+            <h6>Ingressos Vendidos:</h6>
+            <ul class="list-group list-group-flush" id="ingressos-${s.id}"></ul>
+        `;
+        container.appendChild(div);
+
+        const ul = div.querySelector(`#ingressos-${s.id}`);
+        const ingressosSessao = ingressos.filter(i => String(i.sessaoId) === String(s.id));
+
+        if(ingressosSessao.length === 0){
+            const li = document.createElement('li');
+            li.className = 'list-group-item';
+            li.textContent = 'Nenhum ingresso vendido ainda.';
+            ul.appendChild(li);
+        } else {
+            ingressosSessao.forEach(i => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item';
+                li.textContent = `${i.cliente} - Assento: ${i.assento} - Pagamento: ${i.pagamento} - R$ ${s.preco}`;
+                ul.appendChild(li);
+            });
+        }
+    });
+}
+
+window.onload = listarSessoes;
+</script>
+</body>
+</html>

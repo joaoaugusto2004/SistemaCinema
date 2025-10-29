@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Filmes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Cinema</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrosalas.html">Salas</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrosessoes.html">Sessões</a></li>
+                <li class="nav-item"><a class="nav-link" href="vendaingressos.html">Ingressos</a></li>
+                <li class="nav-item"><a class="nav-link" href="sessoes.html">Sessões Disponíveis</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<h1>Cadastro de Filmes</h1>
+<form id="form-filmes">
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input type="text" id="titulo" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <textarea id="descricao" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Gênero</label>
+        <select id="genero" class="form-select">
+            <option>Ação</option>
+            <option>Comédia</option>
+            <option>Drama</option>
+            <option>Ficção</option>
+            <option>Terror</option>
+             <option>Romance</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Classificação Indicativa</label>
+        <select id="classificacao" class="form-select">
+            <option>L</option>
+            <option>10+</option>
+            <option>12+</option>
+            <option>14+</option>
+            <option>16+</option>
+            <option>18+</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Duração (minutos)</label>
+        <input type="number" id="duracao" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Data de Estreia</label>
+        <input type="date" id="estreia" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar Filme</button>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('form-filmes').addEventListener('submit', function(e){
+    e.preventDefault();
+    const filme = {
+        id: Date.now(),
+        titulo: document.getElementById('titulo').value,
+        descricao: document.getElementById('descricao').value,
+        genero: document.getElementById('genero').value,
+        classificacao: document.getElementById('classificacao').value,
+        duracao: document.getElementById('duracao').value,
+        estreia: document.getElementById('estreia').value
+    };
+    let filmes = JSON.parse(localStorage.getItem('filmes')) || [];
+    filmes.push(filme);
+    localStorage.setItem('filmes', JSON.stringify(filmes));
+    alert('Filme salvo com sucesso!');
+    this.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Sessões</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Cinema</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrofilmes.html">Filmes</a></li>
+                <li class="nav-item"><a class="nav-link" href="cadastrosalas.html">Salas</a></li>
+                <li class="nav-item"><a class="nav-link" href="vendaingressos.html">Ingressos</a></li>
+                <li class="nav-item"><a class="nav-link" href="sessoes.html">Sessões Disponíveis</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<h1>Cadastro de Sessões</h1>
+<form id="form-sessoes">
+    <div class="mb-3">
+        <label class="form-label">Filme</label>
+        <select id="filme" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Sala</label>
+        <select id="sala" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Data e Hora</label>
+        <input type="datetime-local" id="dataHora" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Preço</label>
+        <input type="number" id="preco" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Idioma</label>
+        <select id="idioma" class="form-select">
+            <option>Dublado</option>
+            <option>Legendado</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Formato</label>
+        <select id="formato" class="form-select">
+            <option>2D</option>
+            <option>3D</option>
+            <option>IMAX</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar Sessão</button>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function carregarFilmes() {
+    const selectFilme = document.getElementById('filme');
+    let filmes = JSON.parse(localStorage.getItem('filmes')) || [];
+    filmes.forEach(f => {
+        const option = document.createElement('option');
+        option.value = f.id;
+        option.textContent = f.titulo;
+        selectFilme.appendChild(option);
+    });
+}
+
+function carregarSalas() {
+    const selectSala = document.getElementById('sala');
+    let salas = JSON.parse(localStorage.getItem('salas')) || [];
+    salas.forEach(s => {
+        const option = document.createElement('option');
+        option.value = s.id;
+        option.textContent = s.nome;
+        selectSala.appendChild(option);
+    });
+}
+
+document.getElementById('form-sessoes').addEventListener('submit', function(e){
+    e.preventDefault();
+    const sessao = {
+        id: Date.now(),
+        filmeId: document.getElementById('filme').value,
+        salaId: document.getElementById('sala').value,
+        dataHora: document.getElementById('dataHora').value,
+        preco: document.getElementById('preco').value,
+        idioma: document.getElementById('idioma').value,
+        formato: document.getElementById('formato').value
+    };
+    let sessoes = JSON.parse(localStorage.getItem('sessoes')) || [];
+    sessoes.push(sessao);
+    localStorage.setItem('sessoes', JSON.stringify(sessoes));
+    alert('Sessão salva com sucesso!');
+    this.reset();
+});
+
+window.onload = () => {
+    carregarFilmes();
+    carregarSalas();
+};
+</script>
+</body>
+</html>
