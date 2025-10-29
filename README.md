@@ -1,5 +1,5 @@
 # Sistema Web de Controle de Cinema
-Este é um **sistema web de controle de cinema** desenvolvido com **HTML, CSS, JavaScript** e **Bootstrap**, armazenando os dados no **localStorage** do navegador. O sistema permite cadastrar filmes, salas, sessões e vender ingressos, listando todas as sessões disponíveis e os ingressos vendidos.
+Este é um **sistema web de controle de cinema** desenvolvido com **HTML, JavaScript** e **Bootstrap**, armazenando os dados no **localStorage** do navegador. O sistema permite cadastrar filmes, salas, sessões e vender ingressos, listando todas as sessões disponíveis e os ingressos vendidos.
 
 ---
 
@@ -30,7 +30,7 @@ cinema/
 
 ## Tecnologias
 HTML5
-- CSS3 + Bootstrap 5
+- Bootstrap 5
 - JavaScript (DOM + localStorage)
 - Docker + Nginx (para containerização)
 
